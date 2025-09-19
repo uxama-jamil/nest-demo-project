@@ -1,0 +1,41 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: my_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: usama # 👉 Change username here
+      POSTGRES_PASSWORD: usama # 👉 Change password here
+      POSTGRES_DB: mydatabase # 👉 Change database name here
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - '5433:5432' # 👉 Change left port if you want host mapping different (e.g., "6543:5432")
+    volumes:
+      - postgres_data:/var/lib/postgresql/data # Persist data
+
+  mysql:
+    image: mysql:8.0 # You can specify a different version if needed
+    container_name: my_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root # Replace with a strong password
+      MYSQL_DATABASE: mydb # Optional: create a database on startup
+      MYSQL_USER: user # Optional: create a user
+      MYSQL_PASSWORD: user # Optional: password for the user
+    ports:
+      - '3306:3306' # Expose MySQL port to the host
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  postgres_data:
+  mysql_data:
+# Commands
+# docker-compose up -d ---> Start the database
+# docker-compose down ---> Stop the database
+# docker logs my_postgres ---> Logs
+# docker exec -it my_postgres psql -U usama -d mydatabase ---> Access the PostgreSQL shell
+# docker-compose up -d postgres ---> Start the PostgreSQL database
+# docker-compose up -d mysql ---> Start the MySQL database
